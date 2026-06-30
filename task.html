@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+html {
+    background-color: #6a1b9a; 
+    color: white;
+}
+
+body { 
+    background-color: #f3e5f5;
+    color: #6a1b9a; 
+    font-family: 'Segoe UI', sans-serif; 
+    transition: 0.3s; 
+}
+
+body.dark-theme { 
+    background-color: #2d1b4e; 
+    color: #ffd700; 
+}
+
+.container { 
+    max-width: 600px; 
+    margin: 20px auto; 
+    padding: 20px; 
+    background: rgba(255, 255, 255, 0.9); 
+    border-radius: 15px; 
+    border: 2px solid #6a1b9a; 
+}
+
+.dark-theme .container { 
+    background: rgba(0, 0, 0, 0.3); 
+    border-color: #ffd700; 
+}
+
+form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    margin-bottom: 20px; 
+}
+
+input, textarea { 
+    padding: 10px; 
+    border: 1px solid #6a1b9a; 
+    border-radius: 5px; 
+}
+
+button { 
+    background-color: #6a1b9a; 
+    color: white; 
+    border: none; 
+    padding: 10px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+
+.dark-theme button { 
+    background-color: #ffd700; 
+    color: black; 
+}
+
+.task-card { 
+    background: white; 
+    padding: 15px; 
+    margin: 10px 0; 
+    border-left: 5px solid #6a1b9a; 
+    border-radius: 5px; 
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1); 
+}
+
+.dark-theme .task-card { 
+    background: #4a148c; 
+    border-left-color: #ffd700; 
+}
+        
+    </style>
+    <div class="container">
+        <button id="themeToggle">Перемкнути тему</button>
+        <h1>Додати нову задачу</h1>
+        <form id="taskForm">
+            <input type="text" id="title" placeholder="Назва задачі" required>
+            <textarea id="desc" placeholder="Опис"></textarea>
+            <input type="date" id="deadline">
+    
+    <label>
+        <input type="checkbox" id="isImportant"> Надо обязательно
+    </label>
+    
+    <button type="submit">Додати</button>
+    </form>
+
+        <h2>Список моїх задач</h2>
+        <div id="tasksList"></div>
+    </div>
+    <script src="./task.js"></script>
+</body>
+</html>
